@@ -24,6 +24,10 @@ require("./models/Place.js");
 
 app.use(express.json());
 
+app.get("/api/health", (req, res) => {
+  res.json({ status: "OK", project: "TravelBharat" });
+});
+
 app.use("/api/states", require("./routes/states.js"));
 app.use("/api/cities", require("./routes/cities.js"));
 app.use("/api/places", require("./routes/places.js"));
@@ -35,9 +39,7 @@ app.use("/api", (req, res) => {
   res.status(404).json({ message: "API route not found" });
 });
 
-app.get("/api/health", (req, res) => {
-  res.json({ status: "OK", project: "TravelBharat" });
-});
+
 
 const PORT = process.env.PORT || 5000;
 
