@@ -17,7 +17,7 @@ export default function Home() {
     Promise.all([
       api.get("/states"),
       api.get("/places/categories"),
-      api.get("/places", { params: { featured: true, limit: 4 } }),
+      api.get("/places", { params: { featured: true, limit: 8 } }),
     ])
       .then(([s, c, f]) => {
         setStates(s.data);
